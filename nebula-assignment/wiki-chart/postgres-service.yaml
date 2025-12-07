@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: wiki-postgresql
+  namespace: wiki
+spec:
+  type: ClusterIP
+  selector:
+    app: wiki-postgresql
+  ports:
+  - name: postgres
+    port: 5432
+    targetPort: 5432

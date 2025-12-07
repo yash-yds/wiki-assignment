@@ -1,0 +1,12 @@
+dependencies:
+- name: prometheus
+  repository: https://prometheus-community.github.io/helm-charts
+  version: 25.8.2
+- name: grafana
+  repository: https://grafana.github.io/helm-charts
+  version: 6.58.10
+- name: postgresql
+  repository: https://charts.bitnami.com/bitnami
+  version: 16.2.2
+digest: sha256:f5e3dc8d18f84aff2ad94201e8d8353bebcbb8175a45858cd32f7f74cfbaae7c
+generated: "2025-12-07T19:58:05.6402388+05:30"

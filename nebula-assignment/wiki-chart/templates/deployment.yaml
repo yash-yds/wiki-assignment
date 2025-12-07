@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "wiki-chart.fullname" . }}
+  labels:
+    {{- include "wiki-chart.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "wiki-chart.fullname" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "wiki-chart.fullname" . }}
+    spec:
+      containers:
+        - name: fastapi
+          image: {{ .Values.fastapi.image_name }}
+          # command: ["/bin/sh", "-c"]
+          # args: ["tail -f"]
+          ports:
+            - containerPort: {{ .Values.fastapi.containerPort }}
+          
+          envFrom:
+            - secretRef:
+                name: wiki-postgres-secret
+
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: wiki-postgres-secret
+                  key: postgresql-username
+
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: wiki-postgres-secret
+                  key: postgresql-password
+
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: wiki-postgres-secret
+                  key: postgresql-database
+
+            - name: POSTGRES_HOST
+              value: "wiki-postgresql"
+
+            - name: POSTGRES_PORT
+              value: "5432"
+
+
+          resources:
+            requests:
+              cpu: {{ .Values.fastapi.resources.requests.cpu }}
+              memory: {{ .Values.fastapi.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.fastapi.resources.limits.cpu }}
+              memory: {{ .Values.fastapi.resources.limits.memory }}

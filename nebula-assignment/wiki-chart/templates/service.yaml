@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "wiki-chart.fullname" . }}
+  labels:
+    {{- include "wiki-chart.labels" . | nindent 4 }}
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/path: "/metrics"
+    prometheus.io/port: "{{ .Values.fastapi.containerPort }}"
+spec:
+  type: ClusterIP
+  selector:
+    app: {{ include "wiki-chart.fullname" . }}
+  ports:
+    - name: http
+      port: {{ .Values.fastapi.service.port }}
+      targetPort: {{ .Values.fastapi.service.targetPort }}

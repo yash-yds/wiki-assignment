@@ -1,0 +1,16 @@
+apiVersion: v2
+name: wiki-chart
+description: A Helm chart for FastAPI Wiki Service
+version: 0.1.0        
+appVersion: "1.0.0"   
+
+dependencies:
+  - name: prometheus
+    version: "25.8.*"
+    repository: "https://prometheus-community.github.io/helm-charts"
+    condition: prometheus.enabled
+
+  - name: grafana
+    version: "6.58.*"
+    repository: "https://grafana.github.io/helm-charts"
+    condition: grafana.enabled

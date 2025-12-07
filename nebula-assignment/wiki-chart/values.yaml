@@ -1,0 +1,49 @@
+name: wiki-service
+replicaCount: 1
+
+fastapi:
+  image_name: "yashdeepyds/wiki-service:v2"
+  containerPort: 8000
+  service:
+    port: 8080
+    targetPort: 8000
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+
+grafana:
+  enabled: true
+  adminUserKey: admin-user
+  adminPasswordKey: admin-password
+
+ingress:
+  enabled: true
+  ingressClassName: nginx
+  hosts:
+    - host: ""
+      paths:
+        - path: /users
+          pathType: Prefix
+        - path: /posts
+          pathType: Prefix
+        - path: /grafana
+          pathType: Prefix
+
+prometheus:
+  nodeExporter:
+    enabled: false
+    # hostPorts:
+    #   enabled: false
+  enabled: true
+
+postgres:
+  secretName: wiki-postgres-secret
+  userKey: postgresql-username
+  passwordKey: postgresql-password
+  dbKey: postgresql-database
+
