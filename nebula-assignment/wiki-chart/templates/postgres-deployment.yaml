@@ -1,20 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: wiki-postgresql
+  name: {{ .Values.postgres.serviceName }}
+  labels:
+    app: {{ .Values.postgres.serviceName }}
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: wiki-postgresql
+      app: {{ .Values.postgres.serviceName }}
   template:
     metadata:
       labels:
-        app: wiki-postgresql
+        app: {{ .Values.postgres.serviceName }}
     spec:
       containers:
         - name: postgres
-          image: postgres:16
+          image: {{ .Values.postgres.image }}
           ports:
             - containerPort: 5432
           env:
@@ -40,4 +42,9 @@ spec:
               mountPath: /var/lib/postgresql/data
       volumes:
         - name: pgdata
+         {{- if .Values.postgres.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: pgdata-pvc
+          {{- else }}
           emptyDir: {}
+          {{- end }}

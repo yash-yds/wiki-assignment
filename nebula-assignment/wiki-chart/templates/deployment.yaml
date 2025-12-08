@@ -22,10 +22,6 @@ spec:
           ports:
             - containerPort: {{ .Values.fastapi.containerPort }}
           
-          envFrom:
-            - secretRef:
-                name: wiki-postgres-secret
-
           env:
             - name: POSTGRES_USER
               valueFrom:

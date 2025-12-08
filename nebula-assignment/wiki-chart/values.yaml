@@ -35,15 +35,19 @@ ingress:
           pathType: Prefix
 
 prometheus:
-  nodeExporter:
-    enabled: false
-    # hostPorts:
-    #   enabled: false
   enabled: true
 
+prometheus-node-exporter:
+  enabled: false
+
 postgres:
+  enabled: true
   secretName: wiki-postgres-secret
   userKey: postgresql-username
   passwordKey: postgresql-password
   dbKey: postgresql-database
+  serviceName: wiki-postgresql
+  image: postgres:16
+  persistence:
+    enabled: false
 
